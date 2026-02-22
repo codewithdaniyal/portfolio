@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #080A0F;
+  --bg-surface: #0D1117;
+  --bg-elevated: #13181F;
+  --accent-primary: #F59E0B;
+  --accent-glow: #FCD34D;
+  --accent-subtle: rgba(245, 158, 11, 0.08);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+  --glass-border: rgba(248, 250, 252, 0.06);
+  --glass-bg: rgba(13, 17, 23, 0.6);
+  --glass-blur: 16px;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+  /* hidden for custom cursor */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Accessibility: reduced motion ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ── Marquee ─────────────────────────────────────────── */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-track-reverse {
+  animation-name: marquee-right;
+  animation-duration: 25s;
+}
+
+.marquee-container {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
